@@ -1,0 +1,16 @@
+# Deye 3-phase LV: P1 display firmware changelog (MCU1)
+
+These images are for the **P1 display board revision** of the 5–20 kW SG04LP3 / SG05LP3 low-voltage family (`hw_tag=0x0005` or `0xFF05`, `target_id=0x02`). For non-P1 boards, see the [Standard HMI notes](../HMI_Standard/HMI_CHANGELOG.md). For inverter power-stage changes, see the [DSP changelog](../DSP_SG5-12KLP3/DSP_CHANGELOG.md).
+
+**Compatibility warning:** All four files carry the P1 bootloader marker (`00 05 02` or `FF 05 02`) instead of the standard marker (`01 FF FF` / `FF FF FF`). Confirm your inverter's updater accepts P1 images before cross-flashing from `HMI_Standard`. **Build order is not strictly cumulative:** `C073-P1` adds EV charger and wireless menus on top of `C05F-P1`, so it omits the `WECO` battery label and grid-password lock found in `C060-0918-P1`.
+
+## P1 display builds
+
+- **[C073-P1-CK](MCU1_SG5-20KLP3-V1001-C073-P1-CK.bin) — EV charger, wireless accessories and expanded faults.** Adds *Smart EV Charger* controls (load/grid port, timed charging, solar-only `SOC>95%`), *Smart TX* / *Smart Switch* / *LoRa Channel* setup, on-screen serial/name editing and detailed `Fault:F1..F11` screens. Retains *0ms Switch*, *UPS Delay*, *Grid Var Comp*, per-slot *Sell*, four-PV telemetry, CT phase/polarity checks and 42 named battery labels (including *Sunbang* and *VSOLE*). Unlike `C060`, it does **not** include the *WECO* battery label or grid-password lock. Archived with DSP `1185-0923`. CRC32: `3864260E`.
+- **[C060-0918-P1-CK](MCU1_SG5-20KLP3-V1001-C060-0918-P1-CK.bin) — WECO battery label and grid-password protection.** Adds *WECO* (43 named battery labels), *Grid Password Set* / *Unlock Grid Setting* screens (`AT+RPWD` / `AT+WPWD=`), and grid entries for Lithuania (`EN50549_1_LTU`), Sweden (`EN50549-1-SE`), Austria (`OVE_Directive_R25`) and Chile (`CHILE_A`). Fixes menu spelling (*Max Import Power*, *Hardware export control set*). Archived with DSP `1185-0923`. CRC32: `942E3472`.
+- **[C05F-P1-CK](MCU1_SG5-20KLP3-V1001-C05F-P1-CK.bin) — Backup transfer, per-slot selling and Sunbang batteries.** Adds *0ms Switch*, *UPS Delay* (replacing *Backup Delay*), per-slot time-of-use *Sell* toggle, *Grid Var Comp*, hardware export-control settings and `LN:127VAC LL:220VAC` grid mode. Adds *Sunbang* (42 named battery labels) along with *Fault Log* and *Font Type* screens. Requires DSP `1184` or `1185` for transfer, export-control and per-slot selling behavior. CRC32: `739F2934`.
+- **[C05E-T1-P1-CK](MCU1_SG5-20KLP3-V1001-C05E-T1-P1-CK.bin) — First P1 test build.** Branched from the `C051`/`C059` display tree with the `00 05 02` P1 marker and 41 named battery labels (adding *VSOLE*). Adds *Pmom/Pmax* frequency-watt parameters, import/export power limit fields, Cypriot/Hungarian/Danish/Thai grid entries and `AT+` factory test commands. Lacks *0ms Switch*, *UPS Delay* and per-slot *Sell*. CRC32: `DB4C72E8`.
+
+### How to read these notes
+
+All images were compared against `C051`/`C059` and each other. Listed CRC32 values cover the payload length recorded in each file's footer and were checked against the stored checksum. These are static display comparisons, not hardware tests or certifications. Return to the [Repository README](../../README.md) or [Firmware Index](../../model_index.md).
