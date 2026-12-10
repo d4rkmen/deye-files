@@ -1,7 +1,7 @@
 # Firmware Organized by Hardware Compatibility Family
 
 Source: `fw_downloads`  
-Unique Files: **202** across **35** hardware compatibility folders  
+Unique Files: **204** across **35** hardware compatibility folders  
 Binary Hardware Verification Warnings: **0**
 
 ## `BATTERY_HV_HVCUE16/` (3)
@@ -189,7 +189,7 @@ Binary Hardware Verification Warnings: **0**
 | `MCU2_SG8KLP1-V5388-NR-R1.bin` | SG8KLP1 | MCU2 | 212,992 | VALID | OK | `binary:c28x-1ph-dsp+ver-word` |
 | `MCU2_SG8KLP1-V5390-NR-R2.bin` | SG8KLP1 | MCU2 | 231,424 | VALID | OK | `binary:c28x-1ph-dsp+ver-word` |
 
-## `INVERTER_1PH_LV_LP1/HMI_LP1/` (11)
+## `INVERTER_1PH_LV_LP1/HMI_LP1/` (13)
 
 *1PH/split-phase LV HMI (STM32F407, V0000/V0003, hw_tag=0xFFFF, tid=0xFF; C362..C363=3.6-16 kW, C369+=3.6-18 kW)*
 
@@ -205,6 +205,8 @@ Binary Hardware Verification Warnings: **0**
 | `MCU1_SG3.6-18KLP1-V0000-C370-CK.bin` | SG3.6-18KLP1 | MCU1 | 461,824 | VALID | OK | `binary:stm32f4-hmi-1plv(3.6-18kW,hw=0xFFFF,tid=0xFF)` |
 | `MCU1_SG3.6-18KLP1-V0000-C372-CK.bin` | SG3.6-18KLP1 | MCU1 | 470,016 | VALID | OK | `binary:stm32f4-hmi-1plv(3.6-18kW,hw=0xFFFF,tid=0xFF)` |
 | `MCU1_SG3.6-18KLP1-V0000-C384-LoraNEW14-CK.bin` | SG3.6-18KLP1 | MCU1 | 475,136 | VALID | OK | `binary:stm32f4-hmi-1plv(3.6-18kW,hw=0xFFFF,tid=0xFF)` |
+| `MCU1_SG3.6-18KLP1-V0000-C386-LoraNEW-0928-CK.bin` | SG3.6-18KLP1 | MCU1 | 468,992 | VALID | OK | `binary:stm32f4-hmi-1plv(3.6-18kW,hw=0xFF01,tid=0xFF)` |
+| `MCU1_SG3.6-18KLP1-V0000-C387-CK.bin` | SG3.6-18KLP1 | MCU1 | 470,016 | VALID | OK | `binary:stm32f4-hmi-1plv(3.6-18kW,hw=0xFFFF,tid=0xFF)` |
 | `MCU1_SG3.6-18KLP1-V0003-C371-CK.bin` | SG3.6-18KLP1 | MCU1 | 463,872 | VALID | OK | `binary:stm32f4-hmi-1plv(3.6-18kW,hw=0xFFFF,tid=0xFF)` |
 
 ## `INVERTER_3PH_HV_HP3/DSP_SG15-25KHP3/` (12)
